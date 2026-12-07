@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Anest Lenval</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/anest-lenval-web/favicon.ico"/>    <!-- pwa -->
+    <meta name="description" content="Protocoles d’anesthésie pédiatrique" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0B1220" />
+    <link rel="manifest" href="/anest-lenval-web/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/anest-lenval-web/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Anest Lenval" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="format-detection" content="telephone=no" />
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/anest-lenval-web/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/anest-lenval-web/_expo/static/js/web/__common-7bc546f12499cd6a9d97715565e20b3d.js" defer></script><script src="/anest-lenval-web/_expo/static/js/web/entry-7280b6f4ab89dc742a4e73908b6825f7.js" defer></script>
+  <script>
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/anest-lenval-web/sw.js').catch(function () {});
+        });
+      }
+    </script>
+</body>
+</html>
