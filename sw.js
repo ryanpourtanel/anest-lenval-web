@@ -1,6 +1,6 @@
 /* Généré par scripts/build-pwa.mjs — ne pas modifier à la main. */
 'use strict';
-const CACHE = 'anest-lenval-b778516ea7639eda';
+const CACHE = 'anest-lenval-c3b805e541851bc9';
 const PRECACHE = [
   "/anest-lenval-web/_expo/static/js/web/+not-found-cef3756c6f60e7820dfec7a728f8c9ec.js",
   "/anest-lenval-web/_expo/static/js/web/[calculatorId]-111c72f70075a7b03941d4b8e3a32c70.js",
@@ -9,7 +9,7 @@ const PRECACHE = [
   "/anest-lenval-web/_expo/static/js/web/[sheetId]-4fc0a8333ad1d42128b7b6bddebaeccc.js",
   "/anest-lenval-web/_expo/static/js/web/[sheetId]-b235a9abd867850750c2da7bd2fb7f0d.js",
   "/anest-lenval-web/_expo/static/js/web/[sheetId]-f7125571a8dc69661cc5a011442cc75a.js",
-  "/anest-lenval-web/_expo/static/js/web/__common-271acaf53c7df16f41f99a314745fa41.js",
+  "/anest-lenval-web/_expo/static/js/web/__common-49bc14aafa97909c8185616d17a6de7d.js",
   "/anest-lenval-web/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js",
   "/anest-lenval-web/_expo/static/js/web/_layout-046037d8aa049e8b2b4a321d1b253b5f.js",
   "/anest-lenval-web/_expo/static/js/web/_layout-10901bada2534000b81878c6de446917.js",
@@ -94,6 +94,18 @@ const MEDIA = [
   "/anest-lenval-web/assets/assets/content/aide-anesth-ped-2024-p21.09c50d3d1c33d39fa56db9095f6ba415.jpg",
   "/anest-lenval-web/assets/assets/content/aide-anesth-ped-2024-p22.4656f8e9c286f464fd2e71c8cbe903bc.jpg",
   "/anest-lenval-web/assets/assets/content/demo-schema-fictif.e8130aa1c250f50906ba142fe3300f6c.png",
+  "/anest-lenval-web/assets/assets/content/livre-ac-acr-ped-1.393b05ff3e7495126838475e01f83b1e.png",
+  "/anest-lenval-web/assets/assets/content/livre-ac-acr-ped-2.41c6e25b3da16be00171bf4d7b680edf.png",
+  "/anest-lenval-web/assets/assets/content/livre-ac-al-ped-1.1ee1323856ebb95f8fe28f99731c15ab.png",
+  "/anest-lenval-web/assets/assets/content/livre-ac-al-ped-2.a842af73fecdc33a7644da655a49390b.png",
+  "/anest-lenval-web/assets/assets/content/livre-ac-anaph-ped-1.28ba24c5aa03219354b19c89af837115.png",
+  "/anest-lenval-web/assets/assets/content/livre-ac-anaph-ped-2.d272fad92cf24b85d3e96281ba70f90e.png",
+  "/anest-lenval-web/assets/assets/content/livre-ac-hm-ped-1.9a8b6c4911fa5a894984aa9ec743ec3c.png",
+  "/anest-lenval-web/assets/assets/content/livre-ac-hm-ped-2.2ffce5dc40c2cee68b7e2df217d20935.png",
+  "/anest-lenval-web/assets/assets/content/livre-ac-laryngo-ped-1.d9a8d1a967fd655d8b9f7d5d203bbebf.png",
+  "/anest-lenval-web/assets/assets/content/livre-rfe-va150-30.3c29aeea24988fd35894dc7aa3ce6be3.png",
+  "/anest-lenval-web/assets/assets/content/livre-rfe-va150-31.76af3fac7d64f4472360f0f24ce61b87.png",
+  "/anest-lenval-web/assets/assets/content/livre-rfe-va150-32.8cd4ca77da26360dcf6e71ba6f55e27c.png",
   "/anest-lenval-web/assets/assets/content/src-abintraabdo-p001.6efa17e2e22ac18368e52b6b6b6160e8.png",
   "/anest-lenval-web/assets/assets/content/src-abintraabdo-p002.ff5a2da69816edc8ad58b8a26a46a012.png",
   "/anest-lenval-web/assets/assets/content/src-abintraabdo-p003.0d991371a115f484fbd8c064b1fe61b6.png",
