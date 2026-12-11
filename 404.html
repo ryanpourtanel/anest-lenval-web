@@ -23,6 +23,7 @@
       }
     </style>
   <link rel="icon" href="/anest-lenval-web/favicon.ico"/>    <!-- pwa -->
+    <meta name="anest-build" content="3a2ddc943991b8c5" />
     <meta name="description" content="Protocoles d’anesthésie pédiatrique" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#000000" />
@@ -35,6 +36,120 @@
     <style>html, body { background-color: #000000; }</style>
     <meta name="format-detection" content="telephone=no" />
     <script>(function(){if(window.navigator.standalone!==true)return;var d=document.documentElement;function f(){var l=window.innerWidth>window.innerHeight;var h=Math.max(window.innerHeight,l?screen.width:screen.height);d.style.height=h+"px";d.style.setProperty("--app-height",h+"px");}f();window.addEventListener("resize",f);window.addEventListener("orientationchange",function(){setTimeout(f,250);});})();</script>
+    <script>(function () {
+const meta = document.querySelector('meta[name="anest-build"]');
+const P = (window.__ANEST_PWA__ = {
+build: meta ? meta.getAttribute('content') : '',
+base: '/anest-lenval-web',
+supported: true,
+errors: [],
+updateReady: false,
+interacted: false,
+registration: null,
+listeners: [],
+});
+P.notify = function () {
+for (let i = 0; i < P.listeners.length; i++) {
+try {
+P.listeners[i]();
+} catch {
+}
+}
+};
+function fail(phase, error) {
+const message = String((error && error.message) || error);
+for (let i = 0; i < P.errors.length; i++) if (P.errors[i].message === message) return;
+P.errors.push({ phase: phase, message: message, at: new Date().toISOString(), version: P.build });
+P.notify();
+}
+window.addEventListener(
+'error',
+function (e) {
+let t = e.target;
+if (t && t.tagName === 'SCRIPT' && t.src) fail('script', 'Fichier non chargé : ' + t.src);
+},
+true,
+);
+function touched() {
+P.interacted = true;
+}
+window.addEventListener('pointerdown', touched, true);
+window.addEventListener('keydown', touched, true);
+if (!('serviceWorker' in navigator) || (location.protocol !== 'https:' && location.hostname !== 'localhost')) {
+P.supported = false;
+return;
+}
+const sw = navigator.serviceWorker;
+let requested = false;
+P.applyUpdate = function () {
+let waiting = P.registration && P.registration.waiting;
+if (!waiting) return false;
+requested = true;
+try {
+sessionStorage.setItem('anest-maj', String(Date.now()));
+} catch {
+}
+waiting.postMessage({ type: 'SKIP_WAITING' });
+return true;
+};
+sw.addEventListener('controllerchange', function () {
+if (requested) location.reload();
+else P.notify();
+});
+sw.addEventListener('message', function (e) {
+let d = e.data || {};
+if (d.type === 'error') fail(d.phase, d.message);
+});
+function onWaiting() {
+if (!sw.controller) return;
+P.updateReady = true;
+let last = 0;
+try {
+last = Number(sessionStorage.getItem('anest-maj')) || 0;
+} catch {
+}
+if (!P.interacted && performance.now() < 10000 && Date.now() - last > 60000 && P.applyUpdate()) return;
+P.notify();
+}
+function track(worker) {
+if (!worker) return;
+worker.addEventListener('statechange', function () {
+if (worker.state === 'installed') onWaiting();
+P.notify();
+});
+}
+function attach(reg) {
+if (!reg || P.registration === reg) return;
+P.registration = reg;
+if (reg.waiting) onWaiting();
+track(reg.installing);
+reg.addEventListener('updatefound', function () {
+track(reg.installing);
+P.notify();
+});
+P.notify();
+}
+function register() {
+sw.register('/anest-lenval-web/sw.js', { scope: '/anest-lenval-web/', updateViaCache: 'none' }).then(attach, function (e) {
+fail('enregistrement', e);
+});
+}
+if (sw.controller) {
+sw.getRegistration().then(attach);
+window.addEventListener('load', function () {
+setTimeout(register, 3000);
+});
+} else {
+window.addEventListener('load', register);
+}
+let lastCheck = Date.now();
+document.addEventListener('visibilitychange', function () {
+if (document.visibilityState !== 'visible' || !P.registration || Date.now() - lastCheck < 1800000) return;
+lastCheck = Date.now();
+P.registration.update().catch(function () {
+});
+});
+})();</script>
   </head>
 
   <body>
@@ -42,13 +157,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/anest-lenval-web/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/anest-lenval-web/_expo/static/js/web/__common-c1c505044f82b516a3085b62a689fe6c.js" defer></script><script src="/anest-lenval-web/_expo/static/js/web/entry-883520ff3362c953e0ce15a78683e5d2.js" defer></script>
-  <script>
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/anest-lenval-web/sw.js').catch(function () {});
-        });
-      }
-    </script>
+  <script src="/anest-lenval-web/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/anest-lenval-web/_expo/static/js/web/__common-1808fbfb7dae7166c9998bf99e20068d.js" defer></script><script src="/anest-lenval-web/_expo/static/js/web/entry-142e97fdf1efb8788b2b3aec5c5ae151.js" defer></script>
 </body>
 </html>
