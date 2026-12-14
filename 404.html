@@ -23,7 +23,7 @@
       }
     </style>
   <link rel="icon" href="/anest-lenval-web/favicon.ico"/>    <!-- pwa -->
-    <meta name="anest-build" content="36a878276e4ba751" />
+    <meta name="anest-build" content="c69ccf2d191317de" />
     <meta name="description" content="Protocoles d’anesthésie pédiatrique" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#000000" />
@@ -35,6 +35,104 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <style>html, body { background-color: #000000; }</style>
     <meta name="format-detection" content="telephone=no" />
+    <script>(function () {
+function define(obj, name, fn) {
+if (obj && !(name in obj)) Object.defineProperty(obj, name, { value: fn, writable: true, configurable: true, enumerable: false });
+}
+function toIndex(n, len) {
+n = Math.trunc(Number(n)) || 0;
+return n < 0 ? n + len : n;
+}
+var AP = Array.prototype;
+define(AP, 'at', function (i) {
+var k = toIndex(i, this.length);
+return k < 0 || k >= this.length ? undefined : this[k];
+});
+define(String.prototype, 'at', function (i) {
+var s = String(this);
+var k = toIndex(i, s.length);
+return k < 0 || k >= s.length ? undefined : s.charAt(k);
+});
+define(AP, 'findLastIndex', function (fn, thisArg) {
+for (var i = this.length - 1; i >= 0; i--) if (fn.call(thisArg, this[i], i, this)) return i;
+return -1;
+});
+define(AP, 'findLast', function (fn, thisArg) {
+for (var i = this.length - 1; i >= 0; i--) if (fn.call(thisArg, this[i], i, this)) return this[i];
+return undefined;
+});
+define(AP, 'toReversed', function () {
+return AP.slice.call(this).reverse();
+});
+define(AP, 'toSorted', function (cmp) {
+return AP.slice.call(this).sort(cmp);
+});
+define(AP, 'toSpliced', function () {
+var copy = AP.slice.call(this);
+AP.splice.apply(copy, arguments);
+return copy;
+});
+define(AP, 'with', function (i, value) {
+var k = toIndex(i, this.length);
+if (k < 0 || k >= this.length) throw new RangeError('Invalid index : ' + i);
+var copy = AP.slice.call(this);
+copy[k] = value;
+return copy;
+});
+define(Object, 'hasOwn', function (o, k) {
+return Object.prototype.hasOwnProperty.call(Object(o), k);
+});
+var c = typeof crypto !== 'undefined' ? crypto : null;
+if (c && typeof c.getRandomValues === 'function' && typeof c.randomUUID !== 'function') {
+var uuid = function () {
+var b = c.getRandomValues(new Uint8Array(16));
+b[6] = (b[6] & 15) | 64;
+b[8] = (b[8] & 63) | 128;
+var h = [];
+for (var i = 0; i < 16; i++) h.push((b[i] + 256).toString(16).slice(1));
+return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' + h.slice(6, 8).join('') + '-' + h.slice(8, 10).join('') + '-' + h.slice(10).join('');
+};
+try {
+define(Object.getPrototypeOf(c), 'randomUUID', uuid);
+} catch (_e) {
+c.randomUUID = uuid;
+}
+}
+if (typeof window.requestIdleCallback !== 'function') {
+window.requestIdleCallback = function (cb) {
+var start = Date.now();
+return setTimeout(function () {
+cb({ didTimeout: false, timeRemaining: function () { return Math.max(0, 50 - (Date.now() - start)); } });
+}, 1);
+};
+window.cancelIdleCallback = function (id) {
+clearTimeout(id);
+};
+}
+var ok = true;
+try {
+new Function('class A { static x = 1; y = 2 } var a = null; a ??= {}; return a?.b ?? A.x;')();
+} catch (_e) {
+ok = false;
+}
+window.__ANEST_COMPAT__ = ok;
+if (ok) return;
+function show() {
+var box = document.createElement('div');
+box.setAttribute('role', 'alert');
+box.style.cssText =
+'position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;display:flex;align-items:center;justify-content:center;' +
+'padding:32px;background:#000;color:#fff;font:17px/1.45 -apple-system,system-ui,sans-serif;text-align:center';
+box.innerHTML =
+'<div style="max-width:420px"><p style="font-size:22px;font-weight:700;margin:0 0 12px">Anest Lenval</p>' +
+'<p style="margin:0 0 12px">Ce téléphone utilise une version trop ancienne de son navigateur pour afficher l’application.</p>' +
+'<p style="margin:0;color:#bbb">iPhone : mettez à jour iOS (Réglages › Général › Mise à jour logicielle), iOS 15 ou plus récent.<br>' +
+'Android : mettez à jour Chrome depuis le Play Store.</p></div>';
+document.body.appendChild(box);
+}
+if (document.body) show();
+else document.addEventListener('DOMContentLoaded', show);
+})();</script>
     <script>(function(){if(window.navigator.standalone!==true)return;var d=document.documentElement;function f(){var l=window.innerWidth>window.innerHeight;var h=Math.max(window.innerHeight,l?screen.width:screen.height);d.style.height=h+"px";d.style.setProperty("--app-height",h+"px");}f();window.addEventListener("resize",f);window.addEventListener("orientationchange",function(){setTimeout(f,250);});})();</script>
     <script>(function () {
 const meta = document.querySelector('meta[name="anest-build"]');
@@ -157,6 +255,6 @@ P.registration.update().catch(function () {
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/anest-lenval-web/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/anest-lenval-web/_expo/static/js/web/__common-6dfab0c72950d0d396ca1fb6f0eca3d9.js" defer></script><script src="/anest-lenval-web/_expo/static/js/web/entry-6e8dad70fcdad3b60882f914449f1779.js" defer></script>
+  <script src="/anest-lenval-web/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/anest-lenval-web/_expo/static/js/web/__common-381ba600ab55b972ef911c740e066d40.js" defer></script><script src="/anest-lenval-web/_expo/static/js/web/entry-82c7cf67053dcadc42fc6278cb99c1d7.js" defer></script>
 </body>
 </html>
