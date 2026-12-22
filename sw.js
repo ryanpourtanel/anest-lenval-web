@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const VERSION = "4b776dd016ab86c4";
+const VERSION = "7f9bbb02c2c9b2df";
 const BASE = "/anest-lenval-web";
 /** Fichiers de l'application : [chemin, taille en octets, empreinte SHA-256 (16 premiers caractères hexadécimaux)]. */
 const CORE = [
@@ -101,7 +101,7 @@ const CORE = [
   ["/anest-lenval-web/icons/icon-192.png",15699,"8eb785bbb087a332"],
   ["/anest-lenval-web/icons/icon-512.png",57588,"dbd8b7547ac54528"],
   ["/anest-lenval-web/icons/icon-maskable-512.png",55853,"cd03e0b9b9601bf9"],
-  ["/anest-lenval-web/index.html",9117,"bc4402d40ea29f69"],
+  ["/anest-lenval-web/index.html",9767,"b7a8414e2ca9bb62"],
   ["/anest-lenval-web/manifest.webmanifest",827,"c11effc4423862bd"],
   ["/anest-lenval-web/robots.txt",26,"331ea9090db0c9f6"]
 ];
