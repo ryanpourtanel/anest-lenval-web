@@ -11,14 +11,15 @@
  *    garde alors la version précompilée des scripts (démarrage plus rapide).
  *  - Installation reprenable : un téléchargement interrompu repart des fichiers déjà en cache.
  *  - Pas d'activation forcée : une nouvelle version attend le prochain lancement de l'application
- *    (ou l'accord de l'utilisateur), une session en cours n'est jamais interrompue.
+ *    (ou l'accord de l'utilisateur), une session en cours n'est jamais interrompue. Seule exception : la version
+ *    en place ne peut plus s'ouvrir (voir brokenShell).
  *  - Pages de documents et base maladies rares : cache partagé entre versions (« anest-lenval-media »),
  *    téléchargées en arrière-plan après l'installation, avec progression.
  *  - Aucune donnée n'est envoyée : seuls des fichiers de l'application sont lus depuis l'appareil.
  */
 'use strict';
 
-const VERSION = "eb4d92a70a74abe3";
+const VERSION = "4d32031ed60c377a";
 const BASE = "/anest-lenval-web";
 /** Fichiers de l'application : [chemin, taille en octets, empreinte SHA-256 (16 premiers caractères hexadécimaux)]. */
 const CORE = [
@@ -31,7 +32,7 @@ const CORE = [
   ["/anest-lenval-web/_expo/static/js/web/[sheetId]-747450480c275abbbbd127061a544794.js",347,"2f41196ce2f61c51"],
   ["/anest-lenval-web/_expo/static/js/web/[sheetId]-8ab3133e8917c6809e0d3507ca5d5e93.js",204,"9e604597bddcac68"],
   ["/anest-lenval-web/_expo/static/js/web/[sheetId]-ba9f282da39efd1188b0b451b525edb5.js",204,"ff8158b7189764b7"],
-  ["/anest-lenval-web/_expo/static/js/web/__common-a1d132d4dd46740560bf338737808530.js",2822002,"0419dc69c94af2d9"],
+  ["/anest-lenval-web/_expo/static/js/web/__common-0a6150ddb1e5bd4c78f04686dd715f9f.js",2821152,"ba7a7ff9beb68193"],
   ["/anest-lenval-web/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js",3812,"ae83720060145231"],
   ["/anest-lenval-web/_expo/static/js/web/_layout-03636f611834a88a837c2ce925e841f7.js",1756,"87e617a756868d47"],
   ["/anest-lenval-web/_expo/static/js/web/_layout-2431195a1d4c85eb0d5b4b280257490e.js",4711,"e108778b0d31fb9c"],
@@ -48,15 +49,15 @@ const CORE = [
   ["/anest-lenval-web/_expo/static/js/web/associees-9e89b090da9a22b0cdad71d64eb367cf.js",215,"1dbb052497c2f71c"],
   ["/anest-lenval-web/_expo/static/js/web/associees-fd60a87ac207db5ed8fe5033b4a240cf.js",215,"de40b76f0c3b29bf"],
   ["/anest-lenval-web/_expo/static/js/web/bibliotheque-311141bb33b7246b0d4d279d3123a6c6.js",206,"b6d80b17031a4770"],
-  ["/anest-lenval-web/_expo/static/js/web/entry-7aec7cf60bbd9eeedaacf338177b12ec.js",1137145,"32bbb9d03cd1f671"],
+  ["/anest-lenval-web/_expo/static/js/web/entry-674851be8e93654842bd9404cc14e1c6.js",1137145,"e15134dbf49c18cc"],
   ["/anest-lenval-web/_expo/static/js/web/hors-ligne-9a66d07d3af3cfb7bdb56045e1e022e4.js",206,"bb798354345075ed"],
   ["/anest-lenval-web/_expo/static/js/web/index-00d22586321d908caeb1e1e1018a2e67.js",208,"9cd3dba2681629a2"],
   ["/anest-lenval-web/_expo/static/js/web/index-09e64eb621076b4adab6d772d4bbf2c7.js",204,"6d2d53d5d1d5f1f8"],
   ["/anest-lenval-web/_expo/static/js/web/index-38c6f1b9cac9ebc7f0202e3e1a96961c.js",216,"9fab372110779c74"],
-  ["/anest-lenval-web/_expo/static/js/web/index-3a7582445259c19b4bfb317384014560.js",9933,"dafd55bf9bc2a649"],
   ["/anest-lenval-web/_expo/static/js/web/index-442b1ee706d7658e17eb27bb91ca4484.js",210,"8a0c1db8a94c7452"],
   ["/anest-lenval-web/_expo/static/js/web/index-455472b44c13c48dc11a2290a88db630.js",210,"17a635940065f0dc"],
   ["/anest-lenval-web/_expo/static/js/web/index-635fdf1825826287c5751f913c64cc79.js",208,"e4472c76bd81ddd8"],
+  ["/anest-lenval-web/_expo/static/js/web/index-68b346f8ced324b0a00aa18ccd5a9eb1.js",42121,"7711e252eefe6ba2"],
   ["/anest-lenval-web/_expo/static/js/web/index-6949db8708481a7e42acfed8c0e43e5e.js",2892,"3e92bfef4dd5739c"],
   ["/anest-lenval-web/_expo/static/js/web/index-732ea66e6b0042a2a9a4d92e94a39871.js",210,"960ac0fb9af61613"],
   ["/anest-lenval-web/_expo/static/js/web/index-86407b0bd6dcc8347810ef66ecd2bb2e.js",207,"2e2ba700a398c29b"],
@@ -66,9 +67,9 @@ const CORE = [
   ["/anest-lenval-web/_expo/static/js/web/index-cbe17739e8b8c22b300e6548d108a896.js",210,"7300a686437c4e8e"],
   ["/anest-lenval-web/_expo/static/js/web/index-d0af33b7fb141495e8d6b27aa9862b7b.js",264,"d7d6d84c6257f33b"],
   ["/anest-lenval-web/_expo/static/js/web/index-d1cefc8dc8a75715493f633e8b9ba355.js",216,"0c5732301dd2c452"],
-  ["/anest-lenval-web/_expo/static/js/web/index-f154550018420a28c78a699967aa3359.js",42477,"d2a7d356073f89b6"],
   ["/anest-lenval-web/_expo/static/js/web/index-f32199da0e776f08a902e53ed07d7ffb.js",1471,"824ad060590e217b"],
   ["/anest-lenval-web/_expo/static/js/web/index-fb9353370b82f478ddf82785a60399cc.js",207,"05d646c837d70284"],
+  ["/anest-lenval-web/_expo/static/js/web/index-ff8fa7577b8068529303c46855c30431.js",9873,"f1070224cfad5225"],
   ["/anest-lenval-web/_expo/static/js/web/parametres-5edf41e0df497ccf25ac01fd20d28133.js",207,"a2d3aa7da2d152a1"],
   ["/anest-lenval-web/_expo/static/js/web/rea-41bac992420aa1e51a46b9d79032689e.js",202,"a91608bccad265b5"],
   ["/anest-lenval-web/_expo/static/js/web/rea-cc63b053f4c8cab04f9b5d0b3f18317b.js",202,"768f8cfbeddf4e27"],
@@ -113,7 +114,7 @@ const CORE = [
   ["/anest-lenval-web/icons/icon-192.png",9199,"94eb4727690b3834"],
   ["/anest-lenval-web/icons/icon-512.png",26570,"0965924458dca07d"],
   ["/anest-lenval-web/icons/icon-maskable-512.png",24936,"2b42e707b8ae48bc"],
-  ["/anest-lenval-web/index.html",9767,"6545e4c0a2a2f0a9"],
+  ["/anest-lenval-web/index.html",9767,"d31064285d85b2d9"],
   ["/anest-lenval-web/manifest.webmanifest",827,"c11effc4423862bd"],
   ["/anest-lenval-web/robots.txt",26,"331ea9090db0c9f6"]
 ];
@@ -499,6 +500,26 @@ async function logError(phase, message) {
 
 /* ---------- Téléchargement contrôlé et reprenable ---------- */
 
+/**
+ * Retire la marque « redirigée » d'une réponse. Cloudflare redirige /index.html vers / : la réponse obtenue
+ * est bonne, mais les navigateurs refusent d'ouvrir une page fournie par un service worker avec cette marque
+ * (Safari : « Response served by service worker has redirections »). Les autres réponses restent intactes.
+ */
+async function withoutRedirect(response) {
+  if (!response.redirected) return response;
+  return new Response(await response.arrayBuffer(), { status: response.status, statusText: response.statusText, headers: response.headers });
+}
+
+/** Une version déjà installée a-t-elle gardé une page d'accueil « redirigée », donc impossible à ouvrir ? */
+async function brokenShell() {
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(PREFIX) || name === CACHE) continue;
+    const shell = await (await caches.open(name)).match(INDEX);
+    if (shell && shell.redirected) return true;
+  }
+  return false;
+}
+
 /** Télécharge un fichier et vérifie son empreinte (bonne version, non tronqué). */
 async function download(url, hash) {
   let lastError;
@@ -511,7 +532,7 @@ async function download(url, hash) {
       if (actual !== hash) throw new Error(`contenu d'une autre version (empreinte ${actual}, attendue ${hash})`);
       // Réponse d'origine conservée (et non une copie reconstruite) : le navigateur y attache le code
       // JavaScript précompilé. Mesuré : environ 350 ms de démarrage gagnés sur un téléphone moyen.
-      return response;
+      return await withoutRedirect(response);
     } catch (error) {
       lastError = error;
       if (attempt < RETRIES - 1) await sleep(400 * 2 ** attempt);
@@ -563,7 +584,7 @@ async function reusable(others, url, hash) {
   for (const { cache, hashes } of others) {
     if (hashes[url] !== hash) continue;
     const response = await cache.match(url);
-    if (response) return response;
+    if (response) return withoutRedirect(response);
   }
   return null;
 }
@@ -659,6 +680,9 @@ self.addEventListener('install', (event) => {
         // pour la tentative suivante (reprise).
         throw new Error(message);
       }
+      // Version en place impossible à ouvrir : aucune page ne pourra demander la mise à jour, elle est donc
+      // appliquée d'office (seule exception à la règle « pas d'activation forcée »).
+      if (await brokenShell()) await self.skipWaiting();
     })(),
   );
 });
@@ -823,7 +847,8 @@ p{color:#ABA6BF}button{margin-top:16px;min-height:48px;padding:0 24px;border-rad
 }
 
 async function anyShell() {
-  return (await (await caches.open(CACHE)).match(INDEX)) || caches.match(INDEX);
+  const shell = (await (await caches.open(CACHE)).match(INDEX)) || (await caches.match(INDEX));
+  return shell && withoutRedirect(shell);
 }
 
 function isHtml(response) {
@@ -836,10 +861,12 @@ async function navigate(request) {
   // Les documents manquants sont complétés à la demande de la page, une fois l'écran affiché (« hello ») :
   // rien ne concurrence le démarrage.
   const shell = await (await caches.open(CACHE)).match(INDEX);
-  if (shell) return shell;
+  if (shell) return withoutRedirect(shell);
   // Pas encore installée (première visite) : réseau, puis toute version en cache, puis page de secours.
   try {
     const response = await withTimeout(fetch(request), FIRST_VISIT_TIMEOUT_MS);
+    // Redirection du serveur (/index.html → /) : transmise telle quelle, le navigateur la suit lui-même.
+    if (response.type === 'opaqueredirect') return response;
     // GitHub Pages renvoie l'application (404.html) avec le code 404 pour les liens directs.
     if (response.ok || (response.status === 404 && isHtml(response))) return response;
     return (await anyShell()) || offlinePage(`Le serveur a répondu par une erreur (HTTP ${response.status}).`);
